@@ -1,0 +1,48 @@
+<div class="container">
+  <mat-card class="integration-card">
+    <mat-card-header>
+      <mat-card-title>GitHub Integration</mat-card-title>
+      <mat-card-subtitle>Connect your GitHub account to sync data</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      @if (isConnected()) {
+        <div class="status-success">
+          <mat-icon class="check-icon">check_circle</mat-icon>
+          <div class="status-text">
+            <h3>Connected as {{ username() }}</h3>
+            <p>Connected on: {{ connectedAt() | date:'medium' }}</p>
+          </div>
+        </div>
+
+        <mat-accordion>
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>Manage Integration</mat-panel-title>
+            </mat-expansion-panel-header>
+            
+            <div class="actions">
+              <button mat-raised-button color="warn" (click)="removeIntegration()">Remove Integration</button>
+              <button mat-raised-button color="primary" (click)="resync()" [disabled]="isLoading()">
+                @if (isLoading()) { <mat-spinner diameter="20"></mat-spinner> }
+                Re-sync Integration
+              </button>
+            </div>
+            @if (syncStatus()) {
+              <p class="sync-status">{{ syncStatus() }}</p>
+            }
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <div class="dashboard-link">
+            <button mat-stroked-button (click)="goToDashboard()">View Data Dashboard</button>
+        </div>
+
+      } @else {
+        <div class="connect-section">
+          <p>You are not connected to GitHub.</p>
+          <button mat-raised-button color="primary" (click)="connect()">Connect to GitHub</button>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
